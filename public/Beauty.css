@@ -1,0 +1,299 @@
+
+
+.gradient-text {
+    /* 使用纯色避免CSS验证警告 */
+    color: #a593d9;
+}
+
+.selection{
+	display:flex;
+	flex-direction:column;
+	gap:5px;
+    align-items:center;
+
+	margin:1px;
+	border:1px solid black;
+	padding:1px;
+
+}
+
+.title{
+	box-sizing:border-box;
+	text-align:center;
+	background-color:grey;
+	margin:2px;
+	border:2px solid black;
+	padding:10px;
+	width:300px;
+}
+
+.links{
+	box-sizing:border-box;
+	display:flex;
+	flex-direction:row;
+	justify-content:center;
+
+}
+
+
+.links>a{
+	box-sizing:border-box;
+	background-color:grey;
+
+	margin:2px;
+	border:2px solid black;
+	padding:10px;
+	flex:1;
+	text-align:center;
+	width:300px;
+}
+
+
+
+
+
+/* gameboard */
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    aspect-ratio: 1 / 1;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #585757;
+    padding: 10px;
+}
+
+
+.cell {
+    background-color: white;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: bold;
+    text-shadow: 
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black,
+        2px 2px 0 black;
+
+    transition: all 0.2s;
+    aspect-ratio: 1 / 1;
+}
+
+.cell:hover {
+    background-color: white;
+    transform: scale(1.02);
+}
+
+/* It is your turn */
+.tip{
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+
+/* shared pool */
+#shared-pool {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 5px;
+    gap: 5px;
+    min-height: 300px;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+
+.pool-item {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 1px;
+    text-shadow: 
+        -2px -2px 0 black,
+        2px -2px 0 black,
+        -2px 2px 0 black,
+        2px 2px 0 black;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.pool-item:hover {
+    transform: scale(1.50);
+}
+
+
+.thanks {
+    text-align: center;
+    padding: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+
+/* Introduction */
+
+
+
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    margin-top:30px;
+    justify-items:center;
+
+
+}
+
+.card{
+    aspect-ratio: 3 / 4;
+    width:300px;
+    text-align:center;
+    border: 1px solid black;
+    box-shadow: 0 0 10px rgba(80, 79, 79, 0.5);
+    background-color: rgb(239, 239, 239);
+}
+
+.card:hover{
+    transform: scale(1.01);
+}
+
+.Introduction_list{
+    list-style-type: none;
+    padding: 0;
+}
+
+
+
+.card-grid2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    margin-top:100px;
+    justify-items: center;
+
+
+}
+
+.card2{
+    aspect-ratio: 3 / 4;
+    width:300px;
+    text-align:center;
+    border: 1px solid black;
+    box-shadow: 0 0 10px rgba(80, 79, 79, 0.5);
+    background-color: rgb(239, 239, 239);
+}
+
+.card2:hover{
+    transform: scale(1.01);
+}
+
+
+.image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+    text-align: center;
+}
+
+
+
+.overview {
+    max-width: 80%;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.overview p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+
+/* About */
+.about{
+    margin-top:20px;
+    justify-items:center;
+
+    margin: 0 auto;
+    max-width: 1000px;
+
+}
+
+.magazine{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:5px;
+    justify-items:center;
+    padding: 20px;
+}
+
+.left_column{
+    padding: 20px;
+    border:5px double black;
+    background: linear-gradient(135deg, #ffffff, #ffec81)
+}
+
+.right_column{
+    padding: 20px;
+    border:5px double black;
+    background: linear-gradient(135deg, #ffffff, #ffec81)
+}
+
+.grade{
+    font-weight: bold;
+}
+
+.profession{
+    font-weight: bold;
+}
+
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+footer .footer-content {
+    background-color: #262665;
+    color: white;
+    padding: 25px 40px;
+    text-align: center;
+}
+
+footer .footer-content p {
+    margin: 5px 0;
+}
+
+footer .Right {
+    background-color: rgb(61, 63, 96);
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer .Right p {
+    margin: 0;
+}

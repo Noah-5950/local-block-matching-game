@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+<style>
+    .report{
+        max-width: 80%;
+        margin: 0 auto;
+    }
+</style>    
+</head>
+<body>
+    <div class="report">
+        <h1>Report</h1>
+        <h2>Overview</h2>
+        <p>
+            There are three pages of my website.
+            They all follow a same style consistently, using the same navigation, footer and background color.
+            Moreover, they all have a similar grid layout, which displays the content like card components.
+            All html and css files have passed the validation, and no errors and warnings are found.
+        </p>
+        <p>
+            Introduction: a brief personal introduction of study, private interests, a picture and an overview of the assignment.<br>
+            About: more details about myself, including courses, professional interests, the topic that I am interested in, and an important project I have done, 
+            with decoration and making it similar to a magazine and more attractive.<br>
+            Gameapplication: a local multiplayer block puzzle game, with a player list, a game board with 4x4 cells, and a shared pool.
+        </p>
+        <h2>Communication</h2>
+        <p>
+            About communication between the server and the client, socket.io is used to enable real-time communication.
+            Core logic runs on server; client only renders interface and handles input.
+            The specific logic chain is as follows:
+        </p>
+        <h3>1. socket.io connection</h3>
+        <p>
+            
+            client: uses socket.io to connect to server.<br>
+            server: listen connection event.
+        </p>
+        <h3>2.player join</h3>
+        <p>
+            client sends socket.emit('player-join', playerName).<br>
+            server adds player to playerList, then broadcast io.emit('game-state').<br>
+            client receives game state, and update playerList and board data.
+        </p>
+        <h3>3.player left or removed</h3>
+        <p>
+            Player left: On disconnect, server broadcasts io.emit('player-left', playerName) to other clients.<br>
+            Removed: when a client is timeout, the server sends io.to(socketId).emit('player-removed') only to that player.
+        </p>
+        <h3>4. game logic</h3>
+        
+        <h4>a. round starting, draw block</h4>
+        <p>
+            server broadcasts game-state, including currentPlayer.<br>
+            client checks if it is current player's turn, if yes, calls drawBlock() to draw a block automatically, marks it as used, and uses socket.emit("block-drawn").<br>
+            server updates used=true in poolBlocks, then broadcasts pool-state to all clients.
+        </p>
+        <h4>b. place block</h4>
+        <p>
+            client: After player clicks, <br>
+            &nbsp;&nbsp;(1) calls place(cellIndex), <br>
+            &nbsp;&nbsp;(2) sends socket.emit('place-block', {row, col, block,playerName}) <br>
+            &nbsp;&nbsp;(3) sends socket.emit('player-action') to reset timer.
+        </p>
+        <p>
+            server: Recieving place-block event, <br>
+            &nbsp;&nbsp;(1) checks if it is current player's turn.<br>
+            &nbsp;&nbsp;(2) if yes, updates boardData[row][col] to set block placed.<br>
+            &nbsp;&nbsp;(3) calls checkElimination() to check if there is any elimination.
+                            If yes, updates scores, updates used=false in poolBlocks, updates boardData, then broadcasts elimination-success.<br>
+            &nbsp;&nbsp;(4) calls isBoardFull() to check if the board is full.
+                            If yes, updates scores, plusing 16 points, clears up boardData, updates used=false for all blocks, then broadcasts which player gets 16 points.<br>
+            &nbsp;&nbsp;(5) Switches player using currentPlayerIndex()<br>
+            &nbsp;&nbsp;(6) Stops timer.<br>
+            &nbsp;&nbsp;(7) Broadcasts final state to all clients by broadcastGameState(), io.emit('game-state')
+        </p>
+        <p>
+            client: Recieving game-state event, updates displaying of gameboard, playerList, scores, and shared pool.
+                    If it is current player's turn, start a new round.
+        </p>
+
+
+        <h2>Reflection</h2>
+        <p>
+            I can design html and build a working offline single-player version with complete functions of drawing, placing, eliminations, and calculating scores almost by myself.
+            However, I am not proficient in handling asynchronous operations and multiplayer communication.
+            Though I learned a lot basic concepts like asynchronous operations, callbacks, it is hard for me to apply them in real projects.
+        </p>
+        <h2>Detailing challenges faced</h2>
+        <p>
+            When I started adding multiplayer logic, I found it is too complex for me.
+            Specifically, different players saw different game states, sometimes two players could act at the same time, and after switching turns the next player couldn't draw a block. 
+            After implementing timeout function, sometimes two blocks are drew at the start of their turn. 
+        </p>
+        <h2>Lessons learned</h2>
+        <p>
+            From this project, I learned that single-player and multiplayer development are very different. 
+            Multiplayer requires careful state management on the server and clear communication with clients. 
+            I found that designing a clear logic train by drawing a simple diagram or writing pseudo-code helps me understand and code.
+        </p>
+        <h2>References</h2>
+        <ul>
+            <li>HTML: <a href="https://www.w3schools.com/html/html_links.asp">https://www.w3schools.com/html/html_links.asp</a></li>
+            <li>CSS: <a href="https://www.w3schools.com/cssref/pr_class_display.php">https://www.w3schools.com/cssref/pr_class_display.php</a></li>
+            <li>Socket.io: <a href="https://socket.io/how-to/build-a-basic-client">https://socket.io/how-to/build-a-basic-client</a></li>
+            <li>Gomoku logic: <a href="https://www.bilibili.com/video/BV1w7411x7qm?spm_id_from=333.788.videopod.episodes&vd_source=113b1bf942d34a608d5658571fdfb56b&p=2">https://www.bilibili.com/video/BV1w7411x7qm?spm_id_from=333.788.videopod.episodes&vd_source=113b1bf942d34a608d5658571fdfb56b&p=2</a></li>
+            <li>Bootstrap: <a href="https://getbootstrap.com/">https://getbootstrap.com/</a></li>
+        </ul>
+        <h2>AI Tools used</h2>
+        <p>
+            I used DeepSeek to help with small functions during single-player development (e.g., restoreEliminatedBlocks()). 
+            For the multiplayer part, I used TRAE integrated AI assistant to help debug state synchronization, turn switching, and timeout timer conflicts. 
+            TRAE also suggested the server-authoritative architecture and helped rewrite parts of the code.
+        </p>
+    </div>
+</body>
+</html>
